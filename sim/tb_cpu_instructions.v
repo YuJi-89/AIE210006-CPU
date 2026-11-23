@@ -77,18 +77,22 @@ module tb_cpu_instructions;
         rom[16]=jtype(21'd8,11);
         rom[17]=itype(12'd3,0,10,0,7'h13);
         rom[18]=itype(12'd1,0,12,0,7'h13);
+        rom[19]=jtype(-21'd4,13); // jal x13,-4: PC 76 -> 72, link 80
         tick;
         rst=0; en=1;
-        for(i=0;i<24;i=i+1) tick;
+        for(i=0;i<17;i=i+1) tick;
+        if(dbg_pc !== 32'd72) $fatal(1,"backward jal target %d",dbg_pc);
+        check_reg(13,80);
+        for(i=0;i<7;i=i+1) tick;
         if(dbg_pc !== 32'd76) $fatal(1,"final PC %d",dbg_pc);
         if(writes !== 1 || ram[8] !== 7) $fatal(1,"store/load");
         check_reg(1,5); check_reg(2,32'hfffffffe);
         check_reg(3,3); check_reg(4,7); check_reg(5,5);
         check_reg(6,32'hffffffff); check_reg(7,1);
         check_reg(8,32'h12345000); check_reg(9,7);
-        check_reg(10,0); check_reg(11,68); check_reg(12,1);
+        check_reg(10,0); check_reg(11,68); check_reg(12,1); check_reg(13,80);
         check_reg(0,0);
-        $display("PASS: tb_cpu_instructions (12 instructions, branch paths, byte address)");
+        $display("PASS: tb_cpu_instructions (12 instructions, branch paths, backward jal, byte address)");
         $finish;
     end
 endmodule

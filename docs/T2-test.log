@@ -15,12 +15,12 @@ PASS: tb_imm_gen (16697 vectors)
 sim/tb_imm_gen.v:89: $finish called at 16697000 (1ps)
 > iverilog -g2001 -s tb_cpu_smoke -o build/tb_cpu_smoke.vvp -f rtl.f sim/tb_cpu_smoke.v
 > vvp build/tb_cpu_smoke.vvp
-PASS: tb_cpu_smoke (reset, addi, pause, sw)
-sim/tb_cpu_smoke.v:52: $finish called at 38000 (1ps)
+PASS: tb_cpu_smoke (reset, paused register write, addi, paused sw)
+sim/tb_cpu_smoke.v:55: $finish called at 45000 (1ps)
 > iverilog -g2001 -s tb_cpu_instructions -o build/tb_cpu_instructions.vvp -f rtl.f sim/tb_cpu_instructions.v
 > vvp build/tb_cpu_instructions.vvp
-PASS: tb_cpu_instructions (12 instructions, branch paths, byte address)
-sim/tb_cpu_instructions.v:92: $finish called at 188000 (1ps)
+PASS: tb_cpu_instructions (12 instructions, branch paths, backward jal, byte address)
+sim/tb_cpu_instructions.v:96: $finish called at 190000 (1ps)
 > iverilog -g2001 -s tb_cpu_sort -o build/tb_cpu_sort.vvp -f rtl.f sim/tb_cpu_sort.v
 > vvp build/tb_cpu_sort.vvp
 PASS: sort case 0 (253 cycles, 25 writes)

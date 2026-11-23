@@ -32,7 +32,10 @@ module tb_cpu_smoke;
         clk = 0; rst = 1; en = 0; dbg_addr = 5'd1; data_word = 0;
         tick;
         if (dbg_pc !== 0 || dbg_data !== 0 || dmem_we !== 0) $fatal(1,"reset");
-        rst = 0; en = 1;
+        rst = 0; en = 0;
+        tick;
+        if (dbg_pc !== 0 || dbg_data !== 0) $fatal(1,"pause register write");
+        en = 1;
         tick;
         if (dbg_pc !== 4 || dbg_data !== 5) $fatal(1,"addi");
         en = 0; #1;
@@ -48,7 +51,7 @@ module tb_cpu_smoke;
         if (dmem_we !== 0) $fatal(1,"reset write enable");
         tick;
         if (dbg_pc !== 0 || dbg_data !== 0) $fatal(1,"reset priority");
-        $display("PASS: tb_cpu_smoke (reset, addi, pause, sw)");
+        $display("PASS: tb_cpu_smoke (reset, paused register write, addi, paused sw)");
         $finish;
     end
 endmodule
