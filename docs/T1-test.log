@@ -1,0 +1,15 @@
+Icarus Verilog 13.0 (stable), IEEE 1364-2001
+> iverilog -g2001 -s tb_alu -o build/tb_alu.vvp -f rtl.f sim/tb_alu.v
+> vvp build/tb_alu.vvp
+PASS: tb_alu (23 vectors)
+sim/tb_alu.v:60: $finish called at 23000 (1ps)
+> iverilog -g2001 -s tb_regfile -o build/tb_regfile.vvp -f rtl.f sim/tb_regfile.v
+> vvp build/tb_regfile.vvp
+x5 before rising edge: rdata1=7 rdata2=7 dbg_data=7
+x5 after rising edge:  rdata1=9 rdata2=9 dbg_data=9
+PASS: tb_regfile (74 three-port observations)
+sim/tb_regfile.v:117: $finish called at 254000 (1ps)
+> iverilog -g2001 -s tb_imm_gen -o build/tb_imm_gen.vvp -f rtl.f sim/tb_imm_gen.v
+> vvp build/tb_imm_gen.vvp
+PASS: tb_imm_gen (16697 vectors)
+sim/tb_imm_gen.v:89: $finish called at 16697000 (1ps)
