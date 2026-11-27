@@ -18,13 +18,6 @@ LED 猜数应用的汇编、机器码、存储器、逻辑板级顶层和自动�
 | 12 后改为 3 | 重复操作 | `100` 后更新为 `001` |
 | 复位有效 | 清除输出 | `000` |
 
-## 下一位同学接手后先做什么
-
-1. 在仓库根目录运行 `sim/run_t3.ps1`，确认仍显示 `PASS: T3 application all checks passed`。
-2. 阅读 `README-T3.md`，核对应用地址和三项验收流程。
-3. 在 Quartus II 13.0 SP1 中打开 `board/quartus/t3_de2.qpf`，编译并检查时序。
-4. 生成 `.sof` 后通过 USB-Blaster 下载。
-5. 在实体 DE2 上复现三项验收用例，并补充 Quartus 截图和上板照片。
 
 ## 板卡依据
 
