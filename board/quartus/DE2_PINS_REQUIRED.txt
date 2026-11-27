@@ -1,0 +1,6 @@
+Do not invent pin assignments. Confirm the exact FPGA part, clock pin, reset/run
+source and polarity, five switch pins, three LED pins, I/O standards and LED
+polarity from the laboratory's exact DE2 manual or provided template.
+
+Map them to board/de2_top.v ports board_clk, reset, run, switches[4:0], leds[2:0].
+If buttons or LEDs are active-low, add inversion in a lab-specific wrapper.
