@@ -1,6 +1,0 @@
-# Replace the placeholders only after confirming the actual board clock.
-# Example syntax:
-# create_clock -name board_clock -period <PERIOD_NS> [get_ports {<CLOCK_PORT>}]
-
-# The CPU uses the physical board clock and a clock-enable pulse. There is no
-# generated CPU clock, so a generated-clock constraint is not required.
