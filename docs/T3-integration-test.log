@@ -1,0 +1,45 @@
+Icarus Verilog 12.0 (devel), -g2001
+Branch: integration/t1-t2-t3
+T3 source: origin/t3-application @ bed2a7f
+> sim/run_t1.ps1 -IcarusBin <local iverilog bin>
+> iverilog -g2001 -s tb_alu -o build/tb_alu.vvp -f rtl.f sim/tb_alu.v
+> vvp build/tb_alu.vvp
+PASS: tb_alu (23 vectors)
+sim/tb_alu.v:60: $finish called at 23000 (1ps)
+> iverilog -g2001 -s tb_regfile -o build/tb_regfile.vvp -f rtl.f sim/tb_regfile.v
+> vvp build/tb_regfile.vvp
+x5 before rising edge: rdata1=7 rdata2=7 dbg_data=7
+x5 after rising edge:  rdata1=9 rdata2=9 dbg_data=9
+PASS: tb_regfile (74 three-port observations)
+sim/tb_regfile.v:117: $finish called at 254000 (1ps)
+> iverilog -g2001 -s tb_imm_gen -o build/tb_imm_gen.vvp -f rtl.f sim/tb_imm_gen.v
+> vvp build/tb_imm_gen.vvp
+PASS: tb_imm_gen (16697 vectors)
+sim/tb_imm_gen.v:89: $finish called at 16697000 (1ps)
+> sim/run_t2.ps1 -IcarusBin <local iverilog bin>
+> iverilog -g2001 -s tb_cpu_smoke -o build/tb_cpu_smoke.vvp -f rtl.f sim/tb_cpu_smoke.v
+> vvp build/tb_cpu_smoke.vvp
+PASS: tb_cpu_smoke (reset, paused register write, addi, paused sw)
+sim/tb_cpu_smoke.v:55: $finish called at 45000 (1ps)
+> iverilog -g2001 -s tb_cpu_instructions -o build/tb_cpu_instructions.vvp -f rtl.f sim/tb_cpu_instructions.v
+> vvp build/tb_cpu_instructions.vvp
+PASS: tb_cpu_instructions (12 instructions, branch paths, backward jal, byte address)
+sim/tb_cpu_instructions.v:96: $finish called at 190000 (1ps)
+> iverilog -g2001 -s tb_cpu_sort -o build/tb_cpu_sort.vvp -f rtl.f sim/tb_cpu_sort.v
+> vvp build/tb_cpu_sort.vvp
+PASS: sort case 0 (253 cycles, 25 writes)
+PASS: sort case 1 (285 cycles, 57 writes)
+PASS: sort case 2 (229 cycles, 1 writes)
+PASS: sort case 3 (229 cycles, 1 writes)
+PASS: sort case 4 (229 cycles, 1 writes)
+sim/tb_cpu_sort.v:112: $finish called at 8610000 (1ps)
+> sim/run_t3.ps1 -IcarusBin <local iverilog bin>
+board/dmem_mmio.v:9: warning: @* is sensitive to all 64 words in array 'ram'.
+VCD info: dumpfile build/t3_app.vcd opened for output.
+PASS: less-than case input=3 LED=001 cycles=14
+PASS: equal boundary case input=7 LED=010 cycles=14
+PASS: greater-than case input=12 LED=100 cycles=14
+PASS: repeat operation input=3 LED=001 cycles=12
+PASS: reset clears LEDs
+PASS: T3 application all checks passed
+sim/tb_t3_app.v:24: $finish called at 605000 (1ps)
