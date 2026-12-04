@@ -418,4 +418,10 @@ C 须在应用仿真和实际 DE2 板上复现三项用例，并向 D 提供操�
 
 在仓库根目录依次运行 `sim/run_t1.ps1`、`sim/run_t2.ps1`、`sim/run_t3.ps1`。若 Icarus Verilog 不在 PATH，三个脚本均可传入 `-IcarusBin` 指定其 `bin` 目录。T3 测试覆盖输入 3、7、12、重复输入 3 和复位清零；失败时仿真以非零状态退出。具体应用操作、波形与板级工程见 [README-T3.md](README-T3.md) 和 [LAB-RUNBOOK.md](LAB-RUNBOOK.md)。
 
-板级工程位于 `board/quartus/`，实体 DE2 上的 Quartus 编译、时序、下载与演示仍须在实验室完成。助教发布排序机器码和独立验收脚本后，还须重跑 T2 正式验收。
+板级工程位于 `board/quartus/`，实体 DE2 上的 Quartus 编译、时序、下载与演示仍须在实验室完成。助教公开排序机器码和测试脚本已在 ta/ 中复跑通过；隐藏测试与正式评分仍待课程方验收。
+
+## 14. 助教公开测试（T1/T2）
+
+原始公开测试包放在仓库根目录的 ta/，其测试平台和机器码未作修改。先让 iverilog、vvp 位于 PATH，再从仓库根目录运行 ./ta/run_tests.ps1（Windows）或 bash ta/run_tests.sh（macOS/Linux）。脚本以 -g2001 编译，生成文件和逐项日志位于 ta/build/，不提交该目录。
+
+本组 CPU 在公开测试中通过 T1 20/20、12 条指令 12/12、复位暂停 5/5、冒泡排序 5/5。测试包版本、SHA-256 和实测周期见 docs/TA-public-tests.md。公开测试通过仍不代表隐藏测试或 DE2 上板通过。
