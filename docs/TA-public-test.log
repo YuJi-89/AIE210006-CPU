@@ -1,0 +1,70 @@
+AIE210006.02 CPU 项目 公开测试
+提交包根目录：D:\Codex\AIE210006-CPU\repo
+
+Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)
+
+==== ta_tb_alu ====
+  [PASS] alu_add
+  [PASS] alu_sub
+  [PASS] alu_and
+  [PASS] alu_or
+  [PASS] alu_slt
+  [PASS] alu_undefined_op
+  [PASS] alu_random
+  SUMMARY ta_tb_alu passed=7 total=7
+
+==== ta_tb_regfile ====
+  [PASS] rf_after_reset
+  [PASS] rf_write_read
+  [PASS] rf_three_ports
+  [PASS] rf_x0
+  [PASS] rf_we_low
+  [PASS] rf_same_addr
+  [PASS] rf_reset
+  SUMMARY ta_tb_regfile passed=7 total=7
+
+==== ta_tb_imm_gen ====
+  [PASS] imm_i
+  [PASS] imm_s
+  [PASS] imm_b
+  [PASS] imm_u
+  [PASS] imm_j
+  [PASS] imm_other_opcode
+  SUMMARY ta_tb_imm_gen passed=6 total=6
+
+==== ta_tb_cpu ====
+  [PASS] instr_addi
+  [PASS] instr_add
+  [PASS] instr_sub
+  [PASS] instr_and
+  [PASS] instr_or
+  [PASS] instr_slt
+  [PASS] instr_lw
+  [PASS] instr_sw
+  [PASS] instr_beq
+  [PASS] instr_bne
+  [PASS] instr_jal
+  [PASS] instr_lui
+  [PASS] ctrl_reset
+  [PASS] ctrl_reset_we
+  [PASS] ctrl_pause_hold
+  [PASS] ctrl_pause_we
+  [PASS] ctrl_resume
+  SUMMARY ta_tb_cpu instr_passed=12 instr_total=12 ctrl_passed=5 ctrl_total=5
+
+==== ta_tb_bubble ====
+  [PASS] bubble_example (294 cycles)
+  [PASS] bubble_reversed (384 cycles)
+  [PASS] bubble_sorted (72 cycles)
+  [PASS] bubble_extremes (327 cycles)
+  [PASS] bubble_duplicates (294 cycles)
+  SUMMARY ta_tb_bubble passed=5 total=5
+
+==== 汇总（公开测试） ====
+   20 / 20  T1 CPU 部件（ALU、寄存器堆、立即数生成器）
+   12 / 12  T2 12 条指令
+    5 / 5   T2 复位与暂停
+    5 / 5   T2 冒泡排序
+
+日志：ta/build/<测试平台名>.log
+说明：这里只统计公开测试。正式评分还包含隐藏测试，公开测试全部通过不代表满分。
