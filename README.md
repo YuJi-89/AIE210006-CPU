@@ -1,6 +1,6 @@
 # 32 位单周期 RISC-V CPU 与 DE2 猜数程序
 
-计算机系统基础（AIE210006.02）第 4 组 · [课程报告](report.pdf) · [实验室操作手册](LAB-RUNBOOK.md)
+计算机系统基础（AIE210006.02）第 4 组 · [课程报告](report.pdf) · [T3 实板演示视频](docs/evidence/T3-DE2-demo.mp4) · [下载原视频](https://github.com/YuJi-89/AIE210006-CPU/raw/refs/heads/main/docs/evidence/T3-DE2-demo.mp4) · [实验室操作手册](LAB-RUNBOOK.md)
 
 我们用 Verilog-2001 实现了 12 条 RV32I 指令，用冒泡排序检验整机，再由同一颗 CPU 在 DE2 上运行 LED 猜数程序。部件、整机、应用仿真和助教公开测试均已通过。Quartus 全编译和建立、保持时间检查通过，三项板上操作与预期一致。
 
